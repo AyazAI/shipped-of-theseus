@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>Shipped of Theseus: how much of your AI's code is still aboard?</title>
+<meta name="description" content="Your codebase as a wooden ship. Watch the planks an AI cut go in, and see which ones went overboard. Runs in your browser, nothing is uploaded.">
+<meta property="og:title" content="Shipped of Theseus">
+<meta property="og:description" content="Your codebase as a wooden ship. How much of your AI's code is still aboard?">
+<meta property="og:image" content="https://ayazai.github.io/shipped-of-theseus/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23cdbb8e' d='M2 17h28l-5 10H8z'/%3E%3Cpath fill='%23ef5b45' d='M4 20h11v3H5z'/%3E%3Cpath fill='%23176068' d='M15 3v12H5z'/%3E%3C/svg%3E">
+<style>/*CSS*/</style>
+</head>
+<body>
+<section id="stage">
+  <canvas id="sea" role="img" aria-label="A wooden ship built from the lines of a codebase"></canvas>
+  <header>
+    <h1>Shipped of Theseus</h1>
+    <p>Your codebase is a ship. See which planks an AI cut, and which ones went overboard.</p>
+    <button id="open" class="main">Open your repo</button>
+    <p class="small">Read in this tab. Never uploaded.</p>
+    <p id="status" role="status"></p>
+  </header>
+  <div id="card" hidden></div>
+</section>
+<div id="bar">
+  <div class="row">
+    <button id="play" aria-label="Play">Replay</button>
+    <input id="time" type="range" min="0" max="1000" value="0" aria-label="Place in the project's history">
+    <output id="date"></output>
+  </div>
+  <div class="row key">
+    <span><i class="ai"></i>Labelled as AI</span><span><i></i>Everything else</span><span id="scale"></span>
+    <button id="fish">Fish out a lost AI plank</button>
+  </div>
+</div>
+<main>
+  <div class="tabs"><span>Or look at a public project</span><span id="demos"></span></div>
+  <section id="report"></section>
+  <section class="notes">
+    <h2>What it can't see</h2>
+    <p>It only knows a line came from an AI if the commit says so, with a line like "Co-Authored-By: Claude". Autocomplete, pasted chat answers and anything committed without a label are counted under "everything else". So that group is not the same as "written by people".</p>
+    <p>If a commit is labelled, all of its lines count as AI, even the ones a person typed. If someone later edits a line, the line becomes theirs.</p>
+    <p>A lost plank is not a bad plank. Code gets replaced because plans change, and bad code can stay for years. Please don't use this to judge people. That's why it shows no names.</p>
+    <h2>How it counts</h2>
+    <p>It reads your .git folder and follows each line of code from the commit that wrote it to the commit that removed it. Moving a line, renaming its file or changing its spacing doesn't count as removing it. Blank lines and lone brackets are skipped, and so are docs, data, lock files and folders like node_modules.</p>
+    <p class="small">Free and open source, MIT licence. <a href="https://github.com/AyazAI/shipped-of-theseus">Code and method</a></p>
+  </section>
+</main>
+<div id="drop" hidden>Drop your repo folder</div>
+<script type="application/json" id="demo-data">/*DEMOS*/</script>
+<script>/*JS*/</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "shipped-of-theseus",
+  "version": "1.0.0",
+  "description": "Your codebase is a ship. See which planks an AI cut, and which ones went overboard.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "scripts": { "build": "node tools/build.js", "test": "node test/test.js" },
+  "devDependencies": { "esbuild": "^0.25.0", "fflate": "^0.8.2" }
+}
